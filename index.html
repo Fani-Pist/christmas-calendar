@@ -1,855 +1,870 @@
 ﻿<!DOCTYPE html>
 <html lang="el">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Χριστουγεννιάτικο Ημερολόγιο Εκπλήξεων 🎄</title>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- Google Fonts για κομψή ελληνική τυπογραφία -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-<style>
-:root {
---bg-deep: #071915;
---bg-emerald: #0d2b24;
---burgundy: #68131f;
---burgundy-light: #8a1c2b;
---gold: #e5c158;
---gold-light: #fbe59b;
---gold-dark: #b38b28;
-}
-body {
-font-family: 'Manrope', sans-serif;
-background: radial-gradient(circle at 50% 0%, #133b32 0%, #071915 55%, #040d0b 100%);
-color: #f8f5ec;
-min-height: 100vh;
-overflow-x: hidden;
-margin: 0;
-}
-h1, h2, h3, .font-serif-display {
-font-family: 'Playfair Display', serif;
-}
-/* Χρυσό περίγραμμα & εφέ γυαλάδας /
-.gold-border {
-border: 1.5px solid rgba(229, 193, 88, 0.45);
-box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(229, 193, 88, 0.08);
-}
-.gold-text-gradient {
-background: linear-gradient(135deg, #fbe59b 0%, #e5c158 50%, #b38b28 100%);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-}
-/* Σχεδιασμός κουτιού / πορτακιού ημερολογίου /
-.advent-card {
-perspective: 1000px;
-cursor: pointer;
-transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
--webkit-tap-highlight-color: transparent;
-}
-.advent-card:hover {
-transform: translateY(-4px) scale(1.02);
-}
-.advent-card:active {
-transform: scale(0.97);
-}
-.card-inner {
-position: relative;
-width: 100%;
-height: 100%;
-border-radius: 1.15rem;
-overflow: hidden;
-background: linear-gradient(145deg, rgba(16, 48, 41, 0.92), rgba(8, 26, 22, 0.96));
-border: 1.5px solid rgba(229, 193, 88, 0.38);
-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.12);
-transition: all 0.4s ease;
-}
-/* Εναλλάξ μπορντό γιορτινά κουτάκια /
-.advent-card.burgundy .card-inner {
-background: linear-gradient(145deg, rgba(114, 21, 35, 0.9), rgba(66, 11, 19, 0.95));
-border-color: rgba(229, 193, 88, 0.45);
-}
-/* Ξεκλείδωτο & διαθέσιμο σήμερα (παλμός φωτός) /
-.advent-card.available-today .card-inner {
-border: 2px solid #fbe59b;
-box-shadow: 0 0 22px rgba(229, 193, 88, 0.42), inset 0 0 15px rgba(229, 193, 88, 0.2);
-animation: softPulse 2.8s infinite ease-in-out;
-}
-@keyframes softPulse {
-0%, 100% { box-shadow: 0 0 16px rgba(229, 193, 88, 0.32), inset 0 0 12px rgba(229, 193, 88, 0.15); }
-50% { box-shadow: 0 0 28px rgba(251, 229, 155, 0.65), inset 0 0 20px rgba(251, 229, 155, 0.3); }
-}
-/* Ανοιγμένο κουτί /
-.advent-card.opened .card-inner {
-background: linear-gradient(145deg, rgba(229, 193, 88, 0.18), rgba(14, 42, 35, 0.92));
-border-color: rgba(229, 193, 88, 0.75);
-}
-/* Κλειδωμένο κουτί /
-.advent-card.locked .card-inner {
-opacity: 0.78;
-filter: saturate(0.75);
-}
-/* Κορδέλες δώρου διακοσμητικές /
-.ribbon-v {
-position: absolute;
-top: 0;
-bottom: 0;
-left: 50%;
-width: 10px;
-transform: translateX(-50%);
-background: linear-gradient(90deg, rgba(229,193,88,0.06), rgba(229,193,88,0.22), rgba(229,193,88,0.06));
-pointer-events: none;
-}
-.ribbon-h {
-position: absolute;
-left: 0;
-right: 0;
-top: 50%;
-height: 10px;
-transform: translateY(-50%);
-background: linear-gradient(180deg, rgba(229,193,88,0.06), rgba(229,193,88,0.22), rgba(229,193,88,0.06));
-pointer-events: none;
-}
-/* Κούνημα (Shake) για κλειδωμένες μέρες /
-@keyframes shakeCard {
-0%, 100% { transform: translateX(0) rotate(0deg); }
-20% { transform: translateX(-6px) rotate(-2deg); }
-40% { transform: translateX(6px) rotate(2deg); }
-60% { transform: translateX(-5px) rotate(-1.5deg); }
-80% { transform: translateX(5px) rotate(1.5deg); }
-}
-.shake-anim {
-animation: shakeCard 0.48s cubic-bezier(.36,.07,.19,.97) both;
-}
-/* 3D Αποκάλυψη Modal /
-@keyframes doorReveal {
-0% {
-opacity: 0;
-transform: perspective(1000px) rotateY(-65deg) scale(0.85);
-}
-100% {
-opacity: 1;
-transform: perspective(1000px) rotateY(0deg) scale(1);
-}
-}
-.modal-reveal {
-animation: doorReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-/* Αιώρηση εικονιδίου δώρου /
-@keyframes floatGift {
-0%, 100% { transform: translateY(0px) scale(1); }
-50% { transform: translateY(-8px) scale(1.05); }
-}
-.gift-float {
-animation: floatGift 3.2s ease-in-out infinite;
-}
-/* Toast ειδοποίηση /
-.toast-enter {
-transform: translate(-50%, 0);
-opacity: 1;
-}
-.toast-exit {
-transform: translate(-50%, 24px);
-opacity: 0;
-}
-/* Canvas Χιονιού & Χρυσόσκονης /
-#snow-canvas, #confetti-canvas {
-position: fixed;
-inset: 0;
-width: 100%;
-height: 100%;
-pointer-events: none;
-}
-#snow-canvas { z-index: 1; }
-#confetti-canvas { z-index: 60; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Χριστουγεννιάτικο Ημερολόγιο Εκπλήξεων 🎄</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts για κομψή ελληνική τυπογραφία -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #071915;
+      --bg-emerald: #0d2b24;
+      --burgundy: #68131f;
+      --burgundy-light: #8a1c2b;
+      --gold: #e5c158;
+      --gold-light: #fbe59b;
+      --gold-dark: #b38b28;
+    }
+    html, body {
+      touch-action: manipulation;
+    }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #133b32 0%, #071915 55%, #040d0b 100%);
+      color: #f8f5ec;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+    h1, h2, h3, .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Χρυσό περίγραμμα & εφέ γυαλάδας */
+    .gold-border {
+      border: 1.5px solid rgba(229, 193, 88, 0.45);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(229, 193, 88, 0.08);
+    }
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #fbe59b 0%, #e5c158 50%, #b38b28 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Σχεδιασμός κουτιού / πορτακιού ημερολογίου */
+    .advent-card {
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    @media (hover: hover) {
+      .advent-card:hover {
+        transform: translateY(-4px) scale(1.02);
+      }
+    }
+    .advent-card:active {
+      transform: scale(0.96);
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(16, 48, 41, 0.92), rgba(8, 26, 22, 0.96));
+      border: 1.5px solid rgba(229, 193, 88, 0.38);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+      transition: all 0.4s ease;
+    }
+    /* Εναλλάξ μπορντό γιορτινά κουτάκια */
+    .advent-card.burgundy .card-inner {
+      background: linear-gradient(145deg, rgba(114, 21, 35, 0.9), rgba(66, 11, 19, 0.95));
+      border-color: rgba(229, 193, 88, 0.45);
+    }
+    /* Ξεκλείδωτο & διαθέσιμο σήμερα (παλμός φωτός) */
+    .advent-card.available-today .card-inner {
+      border: 2px solid #fbe59b;
+      box-shadow: 0 0 22px rgba(229, 193, 88, 0.42), inset 0 0 15px rgba(229, 193, 88, 0.2);
+      animation: softPulse 2.8s infinite ease-in-out;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(229, 193, 88, 0.32), inset 0 0 12px rgba(229, 193, 88, 0.15); }
+      50% { box-shadow: 0 0 28px rgba(251, 229, 155, 0.65), inset 0 0 20px rgba(251, 229, 155, 0.3); }
+    }
+    /* Ανοιγμένο κουτί */
+    .advent-card.opened .card-inner {
+      background: linear-gradient(145deg, rgba(229, 193, 88, 0.18), rgba(14, 42, 35, 0.92));
+      border-color: rgba(229, 193, 88, 0.75);
+    }
+    /* Κλειδωμένο κουτί */
+    .advent-card.locked .card-inner {
+      opacity: 0.78;
+      filter: saturate(0.75);
+    }
+    /* Κορδέλες δώρου διακοσμητικές */
+    .ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 10px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(229,193,88,0.06), rgba(229,193,88,0.22), rgba(229,193,88,0.06));
+      pointer-events: none;
+    }
+    .ribbon-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 10px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, rgba(229,193,88,0.06), rgba(229,193,88,0.22), rgba(229,193,88,0.06));
+      pointer-events: none;
+    }
+    /* Κούνημα (Shake) για κλειδωμένες μέρες */
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-6px) rotate(-2deg); }
+      40% { transform: translateX(6px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1.5deg); }
+      80% { transform: translateX(5px) rotate(1.5deg); }
+    }
+    .shake-anim {
+      animation: shakeCard 0.48s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    /* 3D Αποκάλυψη Modal */
+    @keyframes doorReveal {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-65deg) scale(0.85);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0deg) scale(1);
+      }
+    }
+    .modal-reveal {
+      animation: doorReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Αιώρηση εικονιδίου δώρου */
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+    .gift-float {
+      animation: floatGift 3.2s ease-in-out infinite;
+    }
+    /* Toast ειδοποίηση */
+    .toast-enter {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translate(-50%, 24px);
+      opacity: 0;
+    }
+    /* Canvas Χιονιού & Χρυσόσκονης */
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow-canvas { z-index: 1; }
+    #confetti-canvas { z-index: 60; }
+  </style>
 </head>
 <body class="relative selection:bg-amber-400/30 selection:text-amber-100">
-<!-- Καμβάς απαλής χιονόπτωσης -->
-<canvas id="snow-canvas"></canvas>
-<!-- Καμβάς χρυσόσκονης/κομφετί -->
-<canvas id="confetti-canvas"></canvas>
-<!-- Κύριο Περιεχόμενο -->
-<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col min-h-screen">
-<!-- Επάνω Μπάρα Ελέγχου (Ημερομηνία & Μουσικό Κουτί) -->
-<header class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
-<div class="flex items-center gap-2.5 bg-black/30 backdrop-blur-md px-4 py-2 rounded-full border border-amber-300/25">
-<span class="text-lg">✨</span>
-<span id="status-badge" class="text-xs sm:text-sm font-medium text-amber-100/90">
-Αντίστροφη μέτρηση για τα Χριστούγεννα
-</span>
-</div>
-<button id="music-toggle" type="button"
-class="flex items-center gap-2 bg-amber-400/15 hover:bg-amber-400/25 active:scale-95 text-amber-200 px-4 py-2 rounded-full border border-amber-300/40 backdrop-blur-md transition-all cursor-pointer shadow-lg">
-<span id="music-icon" class="text-base">🔇</span>
-<span id="music-label" class="text-xs sm:text-sm font-semibold">Χριστουγεννιάτικη Μελωδία</span>
-</button>
-</header>
-<!-- Κεντρικός Τίτλος -->
-<section class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-<div class="inline-block text-2xl sm:text-3xl mb-2 tracking-widest">🎄 ✨ 🎁</div>
-<h1 class="text-3xl sm:text-5xl font-bold gold-text-gradient leading-tight mb-3 drop-shadow">
-25 Μέρες Μαγείας &amp; Ευχών
-</h1>
-<p class="text-sm sm:text-base text-emerald-100/80 leading-relaxed px-2">
-Κάθε μέρα του Δεκεμβρίου κρύβει μια μικρή ψηφιακή έκπληξη και μια ζεστή ευχή φτιαγμένη με αγάπη. Άνοιξε το σημερινό σου δώρο!
-</p>
-<!-- Μπάρα Προόδου -->
-<div class="mt-5 max-w-xs mx-auto">
-<div class="flex justify-between text-xs text-amber-200/80 mb-1.5 font-medium">
-<span>Ανοιγμένα δώρα</span>
-<span id="progress-text">0 / 25</span>
-</div>
-<div class="w-full h-2 bg-black/40 rounded-full overflow-hidden border border-amber-300/20">
-<div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-400 transition-all duration-500 rounded-full" style="width: 0%;"></div>
-</div>
-</div>
-</section>
-<!-- Πλέγμα 25 Ημερών -->
-<main class="flex-grow">
-<div id="calendar-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-<!-- Τα 25 κουτάκια δημιουργούνται δυναμικά μέσω JavaScript -->
-</div>
-</main>
-<!-- Υποσέλιδο & Λειτουργία Δοκιμής -->
-<footer class="mt-12 pt-6 border-t border-amber-300/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-<p class="text-xs text-emerald-100/60">
-Φτιαγμένο με χρυσόσκονη &amp; αγάπη για τα φετινά Χριστούγεννα ✨
-</p>
-<div class="flex flex-wrap items-center justify-center gap-2">
-<button id="preview-toggle" type="button"
-class="text-xs px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 text-amber-200/85 border border-amber-300/25 transition cursor-pointer">
-🔓 Λειτουργία Δοκιμής (Άνοιγμα όλων)
-</button>
-<button id="reset-progress" type="button"
-class="text-xs px-3 py-2 rounded-full bg-white/5 hover:bg-red-950/50 text-emerald-200/60 hover:text-red-200 border border-white/10 transition cursor-pointer"
-title="Επαναφορά κλειστών κουτιών">
-↺ Επαναφορά
-</button>
-</div>
-</footer>
-</div>
-<!-- Modal Αποκάλυψης Δώρου -->
-<div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-<div id="modal-card" class="relative w-full max-w-md rounded-3xl p-6 sm:p-8 text-center gold-border modal-reveal"
-style="background: radial-gradient(circle at top, #17463b 0%, #0a201b 70%, #061411 100%);">
-<!-- Διακοσμητικό αστέρι κορυφής -->
-<div class="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-4">
-<span id="modal-day-label">1 Δεκεμβρίου</span>
-</div>
-<!-- Εικονίδιο Δώρου -->
-<div class="my-3 flex justify-center">
-<div id="modal-icon-wrapper" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center bg-gradient-to-b from-amber-300/20 to-amber-600/5 border border-amber-300/40 shadow-inner gift-float">
-<span id="modal-emoji" class="text-5xl sm:text-6xl select-none">🎁</span>
-</div>
-</div>
-<!-- Τίτλος Έκπληξης -->
-<h2 id="modal-title" class="text-2xl sm:text-3xl font-bold gold-text-gradient mt-2 mb-3">
-Τίτλος Δώρου
-</h2>
-<!-- Διακοσμητική γραμμή -->
-<div class="flex items-center justify-center gap-2 my-3 opacity-60">
-<span class="h-px w-12 bg-amber-300/50"></span>
-<span class="text-amber-300 text-xs">✦</span>
-<span class="h-px w-12 bg-amber-300/50"></span>
-</div>
-<!-- Ζεστή Ευχή -->
-<p id="modal-wish" class="text-sm sm:text-base text-amber-50/90 leading-relaxed font-normal mb-6 px-1">
-Ευχή ημέρας...
-</p>
-<!-- Κουμπί Κλεισίματος -->
-<button id="close-modal-btn" type="button"
-class="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm sm:text-base text-emerald-950 bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 hover:brightness-105 active:scale-98 transition-all shadow-lg shadow-amber-500/20 cursor-pointer">
-Κράτησα την ευχή ✨ (Κλείσιμο)
-</button>
-</div>
-</div>
-<!-- Toast Μήνυμα Ανυπομονησίας -->
-<div id="toast" class="fixed bottom-6 left-1/2 z-50 px-5 py-3 rounded-2xl bg-red-950/95 text-amber-100 border border-amber-300/45 shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium text-center max-w-[90vw] pointer-events-none transition-all duration-300 toast-exit">
-Υπομονή! Αυτό το δώρο ανοίγει στις X Δεκεμβρίου 🎄
-</div>
-<script>
-/**
-25 Μοναδικές, πρωτότυπες και μαγικές ψηφιακές εκπλήξεις & ευχές στα Ελληνικά
-/
-const ADVENT_GIFTS = [
-{
-day: 1,
-emoji: "🕯️",
-title: "Η Πρώτη Σπίθα των Γιορτών",
-wish: "Καλό Δεκέμβρη! Σου χαρίζω μια νοερή φλόγα κανέλας και πορτοκαλιού για να ζεστάνει την καρδιά σου. Εύχομαι αυτός ο μήνας να γεμίσει τις μέρες σου με μικρά θαύματα και γλυκές προσμονές."
-},
-{
-day: 2,
-emoji: "☕",
-title: "Μια Κούπα Αχνιστή Ζεστή Σοκολάτα",
-wish: "Με μπόλικα marshmallows και μια πρέζα μαγεία! Σου εύχομαι στιγμές απόλυτης θαλπωρής, χαλαρά απογεύματα και ανθρώπους γύρω σου που κάνουν κάθε στιγμή να μοιάζει με γιορτή."
-},
-{
-day: 3,
-emoji: "✨",
-title: "Βροχή από Χρυσόσκονη",
-wish: "Ένα μικρό μπουκαλάκι γεμάτο χριστουγεννιάτικη αστερόσκονη! Ρίξε λίγη στα όνειρά σου σήμερα. Ό,τι κι αν σχεδιάζεις, να θυμάσαι πως αξίζεις τα πιο φωτεινά χαμόγελα."
-},
-{
-day: 4,
-emoji: "🧣",
-title: "Ένα Αόρατο Κασκόλ Αγάπης",
-wish: "Πλεγμένο με σκέψεις τρυφερές, για να σε κρατά ζεστό/ή ακόμα και τις πιο κρύες μέρες του χειμώνα. Να προσέχεις τον εαυτό σου και να χαμογελάς συχνά!"
-},
-{
-day: 5,
-emoji: "🎶",
-title: "Η Μελωδία της Χαράς",
-wish: "Ένα μουσικό κουτί που παίζει την αγαπημένη σου γιορτινή μελωδία. Εύχομαι η ζωή σου να έχει πάντα ρυθμό, αρμονία και αφορμές για αυθόρμητο χορό στο σαλόνι."
-},
-{
-day: 6,
-emoji: "🍪",
-title: "Φρεσκοψημένα Μπισκότα Βουτύρου",
-wish: "Μόλις βγήκαν από τον φούρνο των ξωτικών! Εύχομαι η ζωή σου να είναι πάντα τόσο γλυκιά όσο η πρώτη μπουκιά από χριστουγεννιάτικο μπισκότο με κανέλα και βανίλια."
-},
-{
-day: 7,
-emoji: "❄️",
-title: "Μια Μοναδική Νιφάδα Χιονιού",
-wish: "Καμία νιφάδα χιονιού δεν είναι ίδια με την άλλη — ακριβώς όπως κι εσύ! Σου εύχομαι να γιορτάζεις πάντα τη μοναδικότητά σου και να λάμπεις με το δικό σου φως."
-},
-{
-day: 8,
-emoji: "📖",
-title: "Ένα Κεφάλαιο Γεμάτο Έμπνευση",
-wish: "Σου χαρίζω μια λευκή σελίδα γεμάτη υποσχέσεις. Εύχομαι οι επόμενες μέρες να γράψουν τις πιο όμορφες ιστορίες, γεμάτες γέλιο, ηρεμία και όμορφες εκπλήξεις."
-},
-{
-day: 9,
-emoji: "🌠",
-title: "Ένα Πεφταστέρι Μόνο για Σένα",
-wish: "Κλείσε τα μάτια για τρία δευτερόλεπτα και κάνε μια κρυφή ευχή. Αυτό το αστέρι ταξίδεψε από τον χειμωνιάτικο ουρανό για να σου ψιθυρίσει πως όλα θα πάνε υπέροχα!"
-},
-{
-day: 10,
-emoji: "🌲",
-title: "Μια Βόλτα σε Χιονισμένο Δάσος",
-wish: "Πάρε μια βαθιά ανάσα καθαρού, χειμωνιάτικου αέρα. Σου εύχομαι γαλήνη στο μυαλό, καθαρή ματιά και δύναμη να αφήνεις πίσω ό,τι σε βαραίνει."
-},
-{
-day: 11,
-emoji: "💌",
-title: "Ένα Μυστικό Γράμμα Εκτίμησης",
-wish: "Μια υπενθύμιση πως η παρουσία σου κάνει τον κόσμο γύρω σου πιο φωτεινό και πιο ζεστό. Σε ευχαριστώ που είσαι εσύ — η φιλία και η καλοσύνη σου είναι ανεκτίμητο δώρο."
-},
-{
-day: 12,
-emoji: "🎠",
-title: "Εισιτήριο για το Καρουζέλ της Παιδικής Ηλικίας",
-wish: "Για να ξαναβρείς εκείνη την αθώα, ατόφια χαρά που νιώθαμε παιδιά περιμένοντας τα Χριστούγεννα. Μην σταματήσεις ποτέ να ενθουσιάζεσαι με τα μικρά πράγματα!"
-},
-{
-day: 13,
-emoji: "🍊",
-title: "Άρωμα Γιορτινού Πορτοκαλιού & Γαρύφαλλου",
-wish: "Ένα φυσικό φυλαχτό ευεξίας και θετικής ενέργειας! Εύχομαι το σπίτι σου και η καρδιά σου να πλημμυρίζουν πάντα από φως, υγεία και αισιοδοξία."
-},
-{
-day: 14,
-emoji: "🧦",
-title: "Οι Πιο Ζεστές Χνουδωτές Κάλτσες",
-wish: "Για να περπατάς πάντα σε μονοπάτια γεμάτα αγάπη, τύχη και ζεστασιά. Σου εύχομαι ένα υπέροχο, ξέγνοιαστο Σαββατοκύριακο γεμάτο χαμόγελα!"
-},
-{
-day: 15,
-emoji: "🔮",
-title: "Μια Χιονόμπαλα Γεμάτη Όνειρα",
-wish: "Κούνησέ την απαλά και δες τη μαγεία να στροβιλίζεται! Εύχομαι ό,τι ονειρεύεσαι κρυφά να βρει τον δρόμο του και να ανθίσει τη νέα χρονιά."
-},
-{
-day: 16,
-emoji: "🍯",
-title: "Ένα Βαζάκι Μελομακάρονα Αγάπης",
-wish: "Με μπόλικο θυμαρίσιο μέλι και καρύδι! Σου εύχομαι αφθονία σε ό,τι αγαπάς, γλυκές κουβέντες και στιγμές που μένουν αξέχαστες."
-},
-{
-day: 17,
-emoji: "🌌",
-title: "Ένα Ταξίδι στα Αστέρια",
-wish: "Σήμερα σου χαρίζω εισιτήριο πρώτης θέσης για τον γαλαξία των ονείρων σου. Τόλμησε να ονειρευτείς μεγάλα πράγματα — ο ουρανός είναι μόνο η αρχή!"
-},
-{
-day: 18,
-emoji: "🤗",
-title: "Μια Τεράστια, Ζεστή Αγκαλιά",
-wish: "Αυτή η αγκαλιά δεν έχει ημερομηνία λήξης και μπορείς να την εξαργυρώσεις όποτε τη χρειαστείς. Να θυμάσαι πως ποτέ δεν είσαι μόνος/η!"
-},
-{
-day: 19,
-emoji: "🍀",
-title: "Ένα Χρυσό Γούρι Καλοτυχίας",
-wish: "Φτιαγμένο από αστέρια και θετικές ευχές, για να σου φέρνει τύχη, έμπνευση και όμορφες συμπτώσεις σε κάθε σου βήμα από εδώ και πέρα."
-},
-{
-day: 20,
-emoji: "🎬",
-title: "Βραδιά Χριστουγεννιάτικου Σινεμά",
-wish: "Ποπ κορν, χαμηλά φώτα και η αγαπημένη σου ταινία! Εύχομαι να βρίσκεις πάντα χρόνο για να ξεκουράζεσαι, να γελάς με την ψυχή σου και να απολαμβάνεις το παρόν."
-},
-{
-day: 21,
-emoji: "☀️",
-title: "Η Επιστροφή του Φωτός (Χειμερινό Ηλιοστάσιο)",
-wish: "Από σήμερα οι μέρες αρχίζουν ξανά να μεγαλώνουν! Εύχομαι το φως να νικά πάντα κάθε σκιά στη ζωή σου και να φωτίζει τους πιο όμορφους προορισμούς σου."
-},
-{
-day: 22,
-emoji: "🥂",
-title: "Μια Πρόποση στις Όμορφες Στιγμές",
-wish: "Σηκώνω νοερά το ποτήρι μου στην υγειά σου! Για όσα καταφέραμε, για όσα ξεπεράσαμε και για όλα τα υπέροχα που έρχονται."
-},
-{
-day: 23,
-emoji: "🦌",
-title: "Ένα Μήνυμα από τον Ρούντολφ",
-wish: "Η κόκκινη μύτη του λάμπει απόψε για να σου δείξει τον δρόμο προς τη χαρά! Εύχομαι να μη χάσεις ποτέ την αισιοδοξία και την παιδική σου περιέργεια."
-},
-{
-day: 24,
-emoji: "🌟",
-title: "Η Μαγεία της Παραμονής Χριστουγέννων",
-wish: "Απόψε ο ουρανός χαμηλώνει και οι ευχές πιάνουν τόπο. Σου εύχομαι μια μαγική παραμονή γεμάτη αγάπη, ζεστά βλέμματα και την πιο γλυκιά προσμονή!"
-},
-{
-day: 25,
-emoji: "🎄",
-title: "Καλά Χριστούγεννα! Το Μεγαλύτερο Δώρο Είσαι Εσύ",
-wish: "Η 25η μέρα έφτασε! Το πιο πολύτιμο δώρο αυτών των γιορτών είναι η υγεία, η αγάπη και οι άνθρωποι που μοιράζονται τη ζωή μαζί μας. Χρόνια Πολλά, λαμπερά και ευλογημένα, γεμάτα αγάπη, ειρήνη και αμέτρητα χαμόγελα!"
-}
-];
-// Κλειδί αποθήκευσης στο localStorage
-const STORAGE_KEY = 'christmas_advent_opened_2026_gr';
-let openedDays = new Set();
-let previewMode = false;
-let toastTimeout = null;
-// Φόρτωση αποθηκευμένων ανοιγμένων ημερών
-function loadOpenedDays() {
-try {
-const saved = localStorage.getItem(STORAGE_KEY);
-if (saved) {
-const parsed = JSON.parse(saved);
-if (Array.isArray(parsed)) {
-openedDays = new Set(parsed);
-}
-}
-} catch (e) {
-console.warn('Δεν ήταν δυνατή η ανάγνωση του localStorage:', e);
-}
-}
-function saveOpenedDays() {
-try {
-localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedDays]));
-} catch (e) {
-console.warn('Δεν ήταν δυνατή η αποθήκευση στο localStorage:', e);
-}
-}
-// Έλεγχος τρέχουσας ημερομηνίας
-function getDateStatus() {
-const now = new Date();
-const month = now.getMonth(); // 11 = Δεκέμβριος
-const date = now.getDate();
-if (month === 11) {
-return { isDecember: true, maxDay: Math.min(date, 25), today: date };
-}
-// Αν δεν είναι Δεκέμβριος, προεπιλεγμένα ξεκλειδώνουμε τη 1η μέρα ως καλωσόρισμα
-// και επιτρέπουμε τη λειτουργία δοκιμής για τις υπόλοιπες
-return { isDecember: false, maxDay: 1, today: 1 };
-}
-// Ενημέρωση μπάρας προόδου & status badge
-function updateUIStatus() {
-const count = openedDays.size;
-document.getElementById('progress-text').textContent = `${count} / 25`;
-document.getElementById('progress-bar').style.width = `${(count / 25) * 100}%`;
-const statusBadge = document.getElementById('status-badge');
-const { isDecember, today } = getDateStatus();
-if (previewMode) {
-statusBadge.textContent = 'Λειτουργία Δοκιμής: Όλα τα δώρα ξεκλείδωτα ✨';
-} else if (isDecember) {
-if (today >= 25) {
-statusBadge.textContent = 'Καλά Χριστούγεννα! Όλα τα δώρα είναι διαθέσιμα 🎄';
-} else {
-statusBadge.textContent = `${today} Δεκεμβρίου • ${25 - today} μέρες για τα Χριστούγεννα`;
-}
-} else {
-statusBadge.textContent = 'Χριστουγεννιάτικη Προεπισκόπηση • Ημέρα 1 διαθέσιμη';
-}
-}
-// Εμφάνιση Toast μηνύματος
-function showToast(message) {
-const toast = document.getElementById('toast');
-toast.textContent = message;
-toast.classList.remove('toast-exit');
-toast.classList.add('toast-enter');
-clearTimeout(toastTimeout);
-toastTimeout = setTimeout(() => {
-toast.classList.remove('toast-enter');
-toast.classList.add('toast-exit');
-}, 3000);
-}
-// Δημιουργία πλέγματος 25 ημερών
-function renderCalendar() {
-const grid = document.getElementById('calendar-grid');
-grid.innerHTML = '';
-const { maxDay } = getDateStatus();
-ADVENT_GIFTS.forEach((item) => {
-const isDay25 = item.day === 25;
-const isUnlocked = previewMode || item.day <= maxDay;
-const isOpened = openedDays.has(item.day);
-const isToday = !previewMode && item.day === maxDay && !isOpened;
-const card = document.createElement('button');
-card.type = 'button';
-card.setAttribute('aria-label', `Ημέρα ${item.day} Δεκεμβρίου`);
-// Εναλλαγή χρωμάτων & ειδικό μέγεθος για την 25η μέρα
-const isBurgundy = item.day % 2 === 0 && !isDay25;
-let classes = 'advent-card relative focus:outline-none ';
-classes += isBurgundy ? 'burgundy ' : '';
-classes += isUnlocked ? 'unlocked ' : 'locked ';
-if (isOpened) classes += 'opened ';
-if (isToday) classes += 'available-today ';
-if (isDay25) {
-classes += 'col-span-3 sm:col-span-4 md:col-span-5 h-36 sm:h-44 mt-2';
-} else {
-classes += 'aspect-square';
-}
-card.className = classes;
-// Εσωτερικό περιεχόμενο κουτιού
-card.innerHTML = `
-<div class="card-inner flex flex-col items-center justify-center p-3 text-center">
-<div class="ribbon-v"></div>
-<div class="ribbon-h"></div>
-<!-- Επάνω ένδειξη κατάστασης (Αστέρι αν ανοίχτηκε / Λουκέτο αν κλειδωμένο) -->
-<div class="absolute top-2.5 right-2.5 text-xs sm:text-sm z-10">
-${isOpened
-? '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400/25 border border-amber-300 text-amber-200 shadow" title="Ανοιγμένο">★</span>'
-: (!isUnlocked
-? '<span class="opacity-65 text-amber-100/70" title="Κλειδωμένο">🔒</span>'
-: '<span class="text-amber-300/80 animate-pulse">✦</span>')
-}
-</div>
-${isDay25 ? `
-<div class="relative z-10 flex flex-col items-center">
-<span class="text-xs uppercase tracking-[0.25em] text-amber-300/90 font-semibold mb-1">
-Χριστούγεννα • Το Μεγάλο Φινάλε
-</span>
-<div class="flex items-center gap-3">
-<span class="text-3xl sm:text-4xl">${isOpened ? item.emoji : '🎄'}</span>
-<span class="font-serif-display text-4xl sm:text-6xl font-bold gold-text-gradient drop-shadow">
-25
-</span>
-<span class="text-3xl sm:text-4xl">${isOpened ? '✨' : '🎁'}</span>
-</div>
-<span class="text-xs text-amber-100/80 mt-1.5 font-medium">
-${isOpened ? item.title : 'Δεκεμβρίου'}
-</span>
-</div>
-` : `
-<div class="relative z-10 flex flex-col items-center justify-center">
-${isOpened ? `<span class="text-2xl sm:text-3xl mb-1 drop-shadow">${item.emoji}</span>` : ''}
-<span class="font-serif-display ${isOpened ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl md:text-5xl'} font-bold gold-text-gradient drop-shadow">
-${item.day}
-</span>
-<span class="text-[10px] sm:text-xs uppercase tracking-widest text-amber-200/75 mt-1 font-medium">
-${isOpened ? 'Ανοιχτό' : 'Δεκ'}
-</span>
-</div>
-`}
-</div>
-`;
-// Συμβάν κλικ / αγγίγματος
-card.addEventListener('click', () => {
-if (!isUnlocked) {
-card.classList.remove('shake-anim');
-void card.offsetWidth; // trigger reflow
-card.classList.add('shake-anim');
-playGentleChime(false);
-showToast(`Υπομονή! Αυτό το δώρο ανοίγει στις ${item.day} Δεκεμβρίου 🎄`);
-return;
-}
-openGiftModal(item);
-});
-grid.appendChild(card);
-});
-updateUIStatus();
-}
-// Άνοιγμα Modal & εφέ
-function openGiftModal(item) {
-const modal = document.getElementById('gift-modal');
-const modalCard = document.getElementById('modal-card');
-document.getElementById('modal-day-label').textContent = `${item.day} Δεκεμβρίου`;
-document.getElementById('modal-emoji').textContent = item.emoji;
-document.getElementById('modal-title').textContent = item.title;
-document.getElementById('modal-wish').textContent = item.wish;
-// Επανεκκίνηση 3D animation
-modalCard.classList.remove('modal-reveal');
-void modalCard.offsetWidth;
-modalCard.classList.add('modal-reveal');
-modal.classList.remove('hidden');
-modal.classList.add('flex');
-// Αποθήκευση ως ανοιγμένο
-const isFirstOpen = !openedDays.has(item.day);
-openedDays.add(item.day);
-saveOpenedDays();
-renderCalendar();
-// Ήχος & Χρυσόσκονη
-playGentleChime(true);
-launchGoldConfetti(item.day === 25 ? 140 : 75);
-}
-function closeGiftModal() {
-const modal = document.getElementById('gift-modal');
-modal.classList.add('hidden');
-modal.classList.remove('flex');
-}
-// Κουμπιά Modal & Footer
-document.getElementById('close-modal-btn').addEventListener('click', closeGiftModal);
-document.getElementById('gift-modal').addEventListener('click', (e) => {
-if (e.target.id === 'gift-modal') closeGiftModal();
-});
-document.addEventListener('keydown', (e) => {
-if (e.key === 'Escape') closeGiftModal();
-});
-document.getElementById('preview-toggle').addEventListener('click', (e) => {
-previewMode = !previewMode;
-e.target.textContent = previewMode
-? '🔒 Επιστροφή σε Κανονική Ημερομηνία'
-: '🔓 Λειτουργία Δοκιμής (Άνοιγμα όλων)';
-renderCalendar();
-showToast(previewMode
-? 'Όλα τα κουτάκια ξεκλειδώθηκαν για δοκιμή! ✨'
-: 'Επαναφορά στον έλεγχο τρέχουσας ημερομηνίας 📅');
-});
-document.getElementById('reset-progress').addEventListener('click', () => {
-openedDays.clear();
-saveOpenedDays();
-renderCalendar();
-showToast('Όλα τα δώρα τυλίχτηκαν ξανά! 🎁');
-});
-/* =========================================================================
-ΑΠΑΛΗ ΧΙΟΝΟΠΤΩΣΗ (HTML5 Canvas)
-========================================================================= /
-const snowCanvas = document.getElementById('snow-canvas');
-const snowCtx = snowCanvas.getContext('2d');
-let snowflakes = [];
-function resizeCanvases() {
-snowCanvas.width = window.innerWidth;
-snowCanvas.height = window.innerHeight;
-confettiCanvas.width = window.innerWidth;
-confettiCanvas.height = window.innerHeight;
-}
-function initSnow() {
-const count = Math.min(90, Math.floor(window.innerWidth / 14));
-snowflakes = Array.from({ length: count }, () => ({
-x: Math.random() * snowCanvas.width,
-y: Math.random() * snowCanvas.height,
-r: Math.random() * 2.4 + 0.8,
-speedY: Math.random() * 0.75 + 0.25,
-speedX: Math.random() * 0.4 - 0.2,
-opacity: Math.random() * 0.55 + 0.2
-}));
-}
-function animateSnow() {
-snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-for (const f of snowflakes) {
-snowCtx.beginPath();
-snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-snowCtx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
-snowCtx.fill();
-f.y += f.speedY;
-f.x += f.speedX + Math.sin(f.y * 0.012) * 0.2;
-if (f.y > snowCanvas.height + 5) {
-f.y = -5;
-f.x = Math.random() * snowCanvas.width;
-}
-if (f.x > snowCanvas.width + 5) f.x = -5;
-if (f.x < -5) f.x = snowCanvas.width + 5;
-}
-requestAnimationFrame(animateSnow);
-}
-/* =========================================================================
-ΧΡΥΣΟΣΚΟΝΗ / ΚΟΜΦΕΤΙ ΚΑΤΑ ΤΟ ΑΝΟΙΓΜΑ ΔΩΡΟΥ
-========================================================================= /
-const confettiCanvas = document.getElementById('confetti-canvas');
-const confettiCtx = confettiCanvas.getContext('2d');
-let particles = [];
-let confettiRunning = false;
-function launchGoldConfetti(amount = 80) {
-const colors = ['#fbe59b', '#e5c158', '#ffffff', '#d97706', '#fca5a5', '#6ee7b7'];
-const centerX = confettiCanvas.width / 2;
-const centerY = confettiCanvas.height / 2;
-for (let i = 0; i < amount; i++) {
-const angle = Math.random() * Math.PI * 2;
-const velocity = Math.random() * 7 + 2.5;
-particles.push({
-x: centerX,
-y: centerY,
-vx: Math.cos(angle) * velocity,
-vy: Math.sin(angle) * velocity - 2,
-size: Math.random() * 5 + 2.5,
-color: colors[Math.floor(Math.random() * colors.length)],
-alpha: 1,
-rotation: Math.random() * 360,
-rotSpeed: (Math.random() - 0.5) * 10
-});
-}
-if (!confettiRunning) {
-confettiRunning = true;
-animateConfetti();
-}
-}
-function animateConfetti() {
-confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-particles = particles.filter((p) => p.alpha > 0.02);
-for (const p of particles) {
-p.x += p.vx;
-p.y += p.vy;
-p.vy += 0.14; // βαρύτητα
-p.vx = 0.98;
-p.alpha -= 0.013;
-p.rotation += p.rotSpeed;
-confettiCtx.save();
-confettiCtx.translate(p.x, p.y);
-confettiCtx.rotate((p.rotation * Math.PI) / 180);
-confettiCtx.globalAlpha = Math.max(0, p.alpha);
-confettiCtx.fillStyle = p.color;
-confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-confettiCtx.restore();
-}
-if (particles.length > 0) {
-requestAnimationFrame(animateConfetti);
-} else {
-confettiRunning = false;
-}
-}
-/* =========================================================================
-ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΟ ΜΟΥΣΙΚΟ ΚΟΥΤΙ (Web Audio API - Χωρίς εξωτερικά αρχεία)
-========================================================================= /
-let audioCtx = null;
-let isMusicPlaying = false;
-let melodyTimer = null;
-let noteIndex = 0;
-// Νότες από «Άγια Νύχτα» & «Τρίγωνα Κάλαντα» σε απαλό music-box ύφος
-const MUSIC_BOX_NOTES = [
-// Άγια Νύχτα (Silent Night)
-{ f: 392.00, d: 0.55 }, // G4
-{ f: 440.00, d: 0.25 }, // A4
-{ f: 392.00, d: 0.45 }, // G4
-{ f: 329.63, d: 0.95 }, // E4
-{ f: 392.00, d: 0.55 }, // G4
-{ f: 440.00, d: 0.25 }, // A4
-{ f: 392.00, d: 0.45 }, // G4
-{ f: 329.63, d: 0.95 }, // E4
-{ f: 587.33, d: 0.70 }, // D5
-{ f: 587.33, d: 0.40 }, // D5
-{ f: 493.88, d: 0.95 }, // B4
-{ f: 523.25, d: 0.70 }, // C5
-{ f: 523.25, d: 0.40 }, // C5
-{ f: 392.00, d: 1.05 }, // G4
-// Παύση & πέρασμα σε Jingle Bells
-{ f: 0, d: 0.45 },
-{ f: 329.63, d: 0.32 }, // E4
-{ f: 329.63, d: 0.32 }, // E4
-{ f: 329.63, d: 0.62 }, // E4
-{ f: 329.63, d: 0.32 }, // E4
-{ f: 329.63, d: 0.32 }, // E4
-{ f: 329.63, d: 0.62 }, // E4
-{ f: 329.63, d: 0.32 }, // E4
-{ f: 392.00, d: 0.32 }, // G4
-{ f: 261.63, d: 0.45 }, // C4
-{ f: 293.66, d: 0.25 }, // D4
-{ f: 329.63, d: 1.05 }, // E4
-{ f: 0, d: 0.60 }
-];
-function ensureAudioContext() {
-if (!audioCtx) {
-const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-audioCtx = new AudioContextClass();
-}
-if (audioCtx.state === 'suspended') {
-audioCtx.resume();
-}
-}
-function playBellNote(freq, duration = 0.6, volume = 0.06) {
-if (!freq || freq <= 0) return;
-ensureAudioContext();
-const now = audioCtx.currentTime;
-const osc = audioCtx.createOscillator();
-const overtone = audioCtx.createOscillator();
-const gain = audioCtx.createGain();
-osc.type = 'sine';
-osc.frequency.setValueAtTime(freq, now);
-// Αρμονική οκτάβα για ήχο μουσικού κουτιού
-overtone.type = 'triangle';
-overtone.frequency.setValueAtTime(freq * 2, now);
-const overtoneGain = audioCtx.createGain();
-overtoneGain.gain.setValueAtTime(0.18, now);
-gain.gain.setValueAtTime(0.0001, now);
-gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.5);
-osc.connect(gain);
-overtone.connect(overtoneGain);
-overtoneGain.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start(now);
-overtone.start(now);
-osc.stop(now + duration + 0.55);
-overtone.stop(now + duration + 0.55);
-}
-function playGentleChime(isSuccess) {
-try {
-if (isSuccess) {
-playBellNote(523.25, 0.45, 0.07);
-setTimeout(() => playBellNote(659.25, 0.45, 0.07), 110);
-setTimeout(() => playBellNote(783.99, 0.65, 0.08), 220);
-setTimeout(() => playBellNote(1046.50, 0.85, 0.07), 340);
-} else {
-playBellNote(329.63, 0.25, 0.04);
-setTimeout(() => playBellNote(293.66, 0.35, 0.04), 120);
-}
-} catch (e) {
-// Αγνόηση αν ο browser μπλοκάρει τον ήχο
-}
-}
-function scheduleNextNote() {
-if (!isMusicPlaying) return;
-const note = MUSIC_BOX_NOTES[noteIndex];
-playBellNote(note.f, note.d, 0.045);
-noteIndex = (noteIndex + 1) % MUSIC_BOX_NOTES.length;
-melodyTimer = setTimeout(scheduleNextNote, note.d * 1000);
-}
-document.getElementById('music-toggle').addEventListener('click', () => {
-isMusicPlaying = !isMusicPlaying;
-const icon = document.getElementById('music-icon');
-const label = document.getElementById('music-label');
-if (isMusicPlaying) {
-ensureAudioContext();
-icon.textContent = '🎵';
-label.textContent = 'Παίζει Μελωδία';
-scheduleNextNote();
-} else {
-icon.textContent = '🔇';
-label.textContent = 'Χριστουγεννιάτικη Μελωδία';
-clearTimeout(melodyTimer);
-}
-});
-// Εκκίνηση εφαρμογής
-window.addEventListener('resize', () => {
-resizeCanvases();
-initSnow();
-});
-window.onload = function () {
-resizeCanvases();
-initSnow();
-animateSnow();
-loadOpenedDays();
-renderCalendar();
-};
-</script>
+  <!-- Καμβάς απαλής χιονόπτωσης -->
+  <canvas id="snow-canvas"></canvas>
+  <!-- Καμβάς χρυσόσκονης/κομφετί -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Κύριο Περιεχόμενο -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col min-h-screen">
+    <!-- Επάνω Μπάρα Ελέγχου (Ημερομηνία & Μουσικό Κουτί) -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
+      <div class="flex items-center gap-2.5 bg-black/30 backdrop-blur-md px-4 py-2 rounded-full border border-amber-300/25">
+        <span class="text-lg">✨</span>
+        <span id="status-badge" class="text-xs sm:text-sm font-medium text-amber-100/90">
+          Αντίστροφη μέτρηση για τα Χριστούγεννα
+        </span>
+      </div>
+      <button id="music-toggle" type="button"
+        class="flex items-center gap-2 bg-amber-400/15 hover:bg-amber-400/25 active:scale-95 text-amber-200 px-4 py-2 rounded-full border border-amber-300/40 backdrop-blur-md transition-all cursor-pointer shadow-lg">
+        <span id="music-icon" class="text-base">🔇</span>
+        <span id="music-label" class="text-xs sm:text-sm font-semibold">Χριστουγεννιάτικη Μελωδία</span>
+      </button>
+    </header>
+
+    <!-- Κεντρικός Τίτλος -->
+    <section class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+      <div class="inline-block text-2xl sm:text-3xl mb-2 tracking-widest">🎄 ✨ 🎁</div>
+      <h1 class="text-3xl sm:text-5xl font-bold gold-text-gradient leading-tight mb-3 drop-shadow">
+        25 Μέρες Μαγείας &amp; Ευχών
+      </h1>
+      <p class="text-sm sm:text-base text-emerald-100/80 leading-relaxed px-2">
+        Κάθε μέρα του Δεκεμβρίου κρύβει μια μικρή ψηφιακή έκπληξη και μια ζεστή ευχή φτιαγμένη με αγάπη. Άνοιξε το σημερινό σου δώρο!
+      </p>
+      <!-- Μπάρα Προόδου -->
+      <div class="mt-5 max-w-xs mx-auto">
+        <div class="flex justify-between text-xs text-amber-200/80 mb-1.5 font-medium">
+          <span>Ανοιγμένα δώρα</span>
+          <span id="progress-text">0 / 25</span>
+        </div>
+        <div class="w-full h-2 bg-black/40 rounded-full overflow-hidden border border-amber-300/20">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-400 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Πλέγμα 25 Ημερών -->
+    <main class="flex-grow">
+      <div id="calendar-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+        <!-- Τα 25 κουτάκια δημιουργούνται δυναμικά μέσω JavaScript -->
+      </div>
+    </main>
+
+    <!-- Υποσέλιδο & Λειτουργία Δοκιμής -->
+    <footer class="mt-12 pt-6 border-t border-amber-300/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <p class="text-xs text-emerald-100/60">
+        Φτιαγμένο με χρυσόσκονη &amp; αγάπη για τα φετινά Χριστούγεννα ✨
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button id="preview-toggle" type="button"
+          class="text-xs px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 text-amber-200/85 border border-amber-300/25 transition cursor-pointer">
+          🔓 Λειτουργία Δοκιμής (Άνοιγμα όλων)
+        </button>
+        <button id="reset-progress" type="button"
+          class="text-xs px-3 py-2 rounded-full bg-white/5 hover:bg-red-950/50 text-emerald-200/60 hover:text-red-200 border border-white/10 transition cursor-pointer"
+          title="Επαναφορά κλειστών κουτιών">
+          ↺ Επαναφορά
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Αποκάλυψης Δώρου -->
+  <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div id="modal-card" class="relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl p-6 sm:p-8 text-center gold-border modal-reveal"
+      style="background: radial-gradient(circle at top, #17463b 0%, #0a201b 70%, #061411 100%);">
+      <div class="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-4">
+        <span id="modal-day-label">1 Δεκεμβρίου</span>
+      </div>
+      <div class="my-3 flex justify-center">
+        <div id="modal-icon-wrapper" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center bg-gradient-to-b from-amber-300/20 to-amber-600/5 border border-amber-300/40 shadow-inner gift-float">
+          <span id="modal-emoji" class="text-5xl sm:text-6xl select-none">🎁</span>
+        </div>
+      </div>
+      <h2 id="modal-title" class="text-2xl sm:text-3xl font-bold gold-text-gradient mt-2 mb-3">
+        Τίτλος Δώρου
+      </h2>
+      <div class="flex items-center justify-center gap-2 my-3 opacity-60">
+        <span class="h-px w-12 bg-amber-300/50"></span>
+        <span class="text-amber-300 text-xs">✦</span>
+        <span class="h-px w-12 bg-amber-300/50"></span>
+      </div>
+      <p id="modal-wish" class="text-sm sm:text-base text-amber-50/90 leading-relaxed font-normal mb-6 px-1">
+        Ευχή ημέρας...
+      </p>
+      <button id="close-modal-btn" type="button"
+        class="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm sm:text-base text-emerald-950 bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 hover:brightness-105 active:scale-98 transition-all shadow-lg shadow-amber-500/20 cursor-pointer">
+        Κράτησα την ευχή ✨ (Κλείσιμο)
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Μήνυμα Ανυπομονησίας -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-50 px-5 py-3 rounded-2xl bg-red-950/95 text-amber-100 border border-amber-300/45 shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium text-center max-w-[90vw] pointer-events-none transition-all duration-300 toast-exit">
+    Υπομονή! Αυτό το δώρο ανοίγει στις X Δεκεμβρίου 🎄
+  </div>
+
+  <script>
+    const ADVENT_GIFTS = [
+      {
+        day: 1,
+        emoji: "🕯️",
+        title: "Η Πρώτη Σπίθα των Γιορτών",
+        wish: "Καλό Δεκέμβρη! Σου χαρίζω μια νοερή φλόγα κανέλας και πορτοκαλιού για να ζεστάνει την καρδιά σου. Εύχομαι αυτός ο μήνας να γεμίσει τις μέρες σου με μικρά θαύματα και γλυκές προσμονές."
+      },
+      {
+        day: 2,
+        emoji: "☕",
+        title: "Μια Κούπα Αχνιστή Ζεστή Σοκολάτα",
+        wish: "Με μπόλικα marshmallows και μια πρέζα μαγεία! Σου εύχομαι στιγμές απόλυτης θαλπωρής, χαλαρά απογεύματα και ανθρώπους γύρω σου που κάνουν κάθε στιγμή να μοιάζει με γιορτή."
+      },
+      {
+        day: 3,
+        emoji: "✨",
+        title: "Βροχή από Χρυσόσκονη",
+        wish: "Ένα μικρό μπουκαλάκι γεμάτο χριστουγεννιάτικη αστερόσκονη! Ρίξε λίγη στα όνειρά σου σήμερα. Ό,τι κι αν σχεδιάζεις, να θυμάσαι πως αξίζεις τα πιο φωτεινά χαμόγελα."
+      },
+      {
+        day: 4,
+        emoji: "🧣",
+        title: "Ένα Αόρατο Κασκόλ Αγάπης",
+        wish: "Πλεγμένο με σκέψεις τρυφερές, για να σε κρατά ζεστό/ή ακόμα και τις πιο κρύες μέρες του χειμώνα. Να προσέχεις τον εαυτό σου και να χαμογελάς συχνά!"
+      },
+      {
+        day: 5,
+        emoji: "🎶",
+        title: "Η Μελωδία της Χαράς",
+        wish: "Ένα μουσικό κουτί που παίζει την αγαπημένη σου γιορτινή μελωδία. Εύχομαι η ζωή σου να έχει πάντα ρυθμό, αρμονία και αφορμές για αυθόρμητο χορό στο σαλόνι."
+      },
+      {
+        day: 6,
+        emoji: "🍪",
+        title: "Φρεσκοψημένα Μπισκότα Βουτύρου",
+        wish: "Μόλις βγήκαν από τον φούρνο των ξωτικών! Εύχομαι η ζωή σου να είναι πάντα τόσο γλυκιά όσο η πρώτη μπουκιά από χριστουγεννιάτικο μπισκότο με κανέλα και βανίλια."
+      },
+      {
+        day: 7,
+        emoji: "❄️",
+        title: "Μια Μοναδική Νιφάδα Χιονιού",
+        wish: "Καμία νιφάδα χιονιού δεν είναι ίδια με την άλλη — ακριβώς όπως κι εσύ! Σου εύχομαι να γιορτάζεις πάντα τη μοναδικότητά σου και να λάμπεις με το δικό σου φως."
+      },
+      {
+        day: 8,
+        emoji: "📖",
+        title: "Ένα Κεφάλαιο Γεμάτο Έμπνευση",
+        wish: "Σου χαρίζω μια λευκή σελίδα γεμάτη υποσχέσεις. Εύχομαι οι επόμενες μέρες να γράψουν τις πιο όμορφες ιστορίες, γεμάτες γέλιο, ηρεμία και όμορφες εκπλήξεις."
+      },
+      {
+        day: 9,
+        emoji: "🌠",
+        title: "Ένα Πεφταστέρι Μόνο για Σένα",
+        wish: "Κλείσε τα μάτια για τρία δευτερόλεπτα και κάνε μια κρυφή ευχή. Αυτό το αστέρι ταξίδεψε από τον χειμωνιάτικο ουρανό για να σου ψιθυρίσει πως όλα θα πάνε υπέροχα!"
+      },
+      {
+        day: 10,
+        emoji: "🌲",
+        title: "Μια Βόλτα σε Χιονισμένο Δάσος",
+        wish: "Πάρε μια βαθιά ανάσα καθαρού, χειμωνιάτικου αέρα. Σου εύχομαι γαλήνη στο μυαλό, καθαρή ματιά και δύναμη να αφήνεις πίσω ό,τι σε βαραίνει."
+      },
+      {
+        day: 11,
+        emoji: "💌",
+        title: "Ένα Μυστικό Γράμμα Εκτίμησης",
+        wish: "Μια υπενθύμιση πως η παρουσία σου κάνει τον κόσμο γύρω σου πιο φωτεινό και πιο ζεστό. Σε ευχαριστώ που είσαι εσύ — η φιλία και η καλοσύνη σου είναι ανεκτίμητο δώρο."
+      },
+      {
+        day: 12,
+        emoji: "🎠",
+        title: "Εισιτήριο για το Καρουζέλ της Παιδικής Ηλικίας",
+        wish: "Για να ξαναβρείς εκείνη την αθώα, ατόφια χαρά που νιώθαμε παιδιά περιμένοντας τα Χριστούγεννα. Μην σταματήσεις ποτέ να ενθουσιάζεσαι με τα μικρά πράγματα!"
+      },
+      {
+        day: 13,
+        emoji: "🍊",
+        title: "Άρωμα Γιορτινού Πορτοκαλιού & Γαρύφαλλου",
+        wish: "Ένα φυσικό φυλαχτό ευεξίας και θετικής ενέργειας! Εύχομαι το σπίτι σου και η καρδιά σου να πλημμυρίζουν πάντα από φως, υγεία και αισιοδοξία."
+      },
+      {
+        day: 14,
+        emoji: "🧦",
+        title: "Οι Πιο Ζεστές Χνουδωτές Κάλτσες",
+        wish: "Για να περπατάς πάντα σε μονοπάτια γεμάτα αγάπη, τύχη και ζεστασιά. Σου εύχομαι ένα υπέροχο, ξέγνοιαστο Σαββατοκύριακο γεμάτο χαμόγελα!"
+      },
+      {
+        day: 15,
+        emoji: "🔮",
+        title: "Μια Χιονόμπαλα Γεμάτη Όνειρα",
+        wish: "Κούνησέ την απαλά και δες τη μαγεία να στροβιλίζεται! Εύχομαι ό,τι ονειρεύεσαι κρυφά να βρει τον δρόμο του και να ανθίσει τη νέα χρονιά."
+      },
+      {
+        day: 16,
+        emoji: "🍯",
+        title: "Ένα Βαζάκι Μελομακάρονα Αγάπης",
+        wish: "Με μπόλικο θυμαρίσιο μέλι και καρύδι! Σου εύχομαι αφθονία σε ό,τι αγαπάς, γλυκές κουβέντες και στιγμές που μένουν αξέχαστες."
+      },
+      {
+        day: 17,
+        emoji: "🌌",
+        title: "Ένα Ταξίδι στα Αστέρια",
+        wish: "Σήμερα σου χαρίζω εισιτήριο πρώτης θέσης για τον γαλαξία των ονείρων σου. Τόλμησε να ονειρευτείς μεγάλα πράγματα — ο ουρανός είναι μόνο η αρχή!"
+      },
+      {
+        day: 18,
+        emoji: "🤗",
+        title: "Μια Τεράστια, Ζεστή Αγκαλιά",
+        wish: "Αυτή η αγκαλιά δεν έχει ημερομηνία λήξης και μπορείς να την εξαργυρώσεις όποτε τη χρειαστείς. Να θυμάσαι πως ποτέ δεν είσαι μόνος/η!"
+      },
+      {
+        day: 19,
+        emoji: "🍀",
+        title: "Ένα Χρυσό Γούρι Καλοτυχίας",
+        wish: "Φτιαγμένο από αστέρια και θετικές ευχές, για να σου φέρνει τύχη, έμπνευση και όμορφες συμπτώσεις σε κάθε σου βήμα από εδώ και πέρα."
+      },
+      {
+        day: 20,
+        emoji: "🎬",
+        title: "Βραδιά Χριστουγεννιάτικου Σινεμά",
+        wish: "Ποπ κορν, χαμηλά φώτα και η αγαπημένη σου ταινία! Εύχομαι να βρίσκεις πάντα χρόνο για να ξεκουράζεσαι, να γελάς με την ψυχή σου και να απολαμβάνεις το παρόν."
+      },
+      {
+        day: 21,
+        emoji: "☀️",
+        title: "Η Επιστροφή του Φωτός (Χειμερινό Ηλιοστάσιο)",
+        wish: "Από σήμερα οι μέρες αρχίζουν ξανά να μεγαλώνουν! Εύχομαι το φως να νικά πάντα κάθε σκιά στη ζωή σου και να φωτίζει τους πιο όμορφους προορισμούς σου."
+      },
+      {
+        day: 22,
+        emoji: "🥂",
+        title: "Μια Πρόποση στις Όμορφες Στιγμές",
+        wish: "Σηκώνω νοερά το ποτήρι μου στην υγειά σου! Για όσα καταφέραμε, για όσα ξεπεράσαμε και για όλα τα υπέροχα που έρχονται."
+      },
+      {
+        day: 23,
+        emoji: "🦌",
+        title: "Ένα Μήνυμα από τον Ρούντολφ",
+        wish: "Η κόκκινη μύτη του λάμπει απόψε για να σου δείξει τον δρόμο προς τη χαρά! Εύχομαι να μη χάσεις ποτέ την αισιοδοξία και την παιδική σου περιέργεια."
+      },
+      {
+        day: 24,
+        emoji: "🌟",
+        title: "Η Μαγεία της Παραμονής Χριστουγέννων",
+        wish: "Απόψε ο ουρανός χαμηλώνει και οι ευχές πιάνουν τόπο. Σου εύχομαι μια μαγική παραμονή γεμάτη αγάπη, ζεστά βλέμματα και την πιο γλυκιά προσμονή!"
+      },
+      {
+        day: 25,
+        emoji: "🎄",
+        title: "Καλά Χριστούγεννα! Το Μεγαλύτερο Δώρο Είσαι Εσύ",
+        wish: "Η 25η μέρα έφτασε! Το πιο πολύτιμο δώρο αυτών των γιορτών είναι η υγεία, η αγάπη και οι άνθρωποι που μοιράζονται τη ζωή μαζί μας. Χρόνια Πολλά, λαμπερά και ευλογημένα, γεμάτα αγάπη, ειρήνη και αμέτρητα χαμόγελα!"
+      }
+    ];
+
+    const STORAGE_KEY = 'christmas_advent_opened_2026_gr';
+    let openedDays = new Set();
+    let previewMode = false;
+    let toastTimeout = null;
+
+    function loadOpenedDays() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            openedDays = new Set(parsed);
+          }
+        }
+      } catch (e) {
+        console.warn('Δεν ήταν δυνατή η ανάγνωση του localStorage:', e);
+      }
+    }
+
+    function saveOpenedDays() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedDays]));
+      } catch (e) {
+        console.warn('Δεν ήταν δυνατή η αποθήκευση στο localStorage:', e);
+      }
+    }
+
+    function getDateStatus() {
+      const now = new Date();
+      const month = now.getMonth(); // 11 = Δεκέμβριος
+      const date = now.getDate();
+      if (month === 11) {
+        return { isDecember: true, maxDay: Math.min(date, 25), today: date };
+      }
+      return { isDecember: false, maxDay: 1, today: 1 };
+    }
+
+    function updateUIStatus() {
+      const count = openedDays.size;
+      document.getElementById('progress-text').textContent = `${count} / 25`;
+      document.getElementById('progress-bar').style.width = `${(count / 25) * 100}%`;
+      const statusBadge = document.getElementById('status-badge');
+      const { isDecember, today } = getDateStatus();
+      if (previewMode) {
+        statusBadge.textContent = 'Λειτουργία Δοκιμής: Όλα τα δώρα ξεκλείδωτα ✨';
+      } else if (isDecember) {
+        if (today >= 25) {
+          statusBadge.textContent = 'Καλά Χριστούγεννα! Όλα τα δώρα είναι διαθέσιμα 🎄';
+        } else {
+          statusBadge.textContent = `${today} Δεκεμβρίου • ${25 - today} μέρες για τα Χριστούγεννα`;
+        }
+      } else {
+        statusBadge.textContent = 'Χριστουγεννιάτικη Προεπισκόπηση • Ημέρα 1 διαθέσιμη';
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('toast-exit');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-exit');
+      }, 3000);
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+      const { maxDay } = getDateStatus();
+      ADVENT_GIFTS.forEach((item) => {
+        const isDay25 = item.day === 25;
+        const isUnlocked = previewMode || item.day <= maxDay;
+        const isOpened = openedDays.has(item.day);
+        const isToday = !previewMode && item.day === maxDay && !isOpened;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-label', `Ημέρα ${item.day} Δεκεμβρίου`);
+
+        const isBurgundy = item.day % 2 === 0 && !isDay25;
+        let classes = 'advent-card relative focus:outline-none ';
+        classes += isBurgundy ? 'burgundy ' : '';
+        classes += isUnlocked ? 'unlocked ' : 'locked ';
+        if (isOpened) classes += 'opened ';
+        if (isToday) classes += 'available-today ';
+        if (isDay25) {
+          classes += 'col-span-3 sm:col-span-4 md:col-span-5 h-36 sm:h-44 mt-2';
+        } else {
+          classes += 'aspect-square';
+        }
+        card.className = classes;
+
+        card.innerHTML = `
+          <div class="card-inner flex flex-col items-center justify-center p-3 text-center">
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+            <div class="absolute top-2.5 right-2.5 text-xs sm:text-sm z-10">
+              ${isOpened
+                ? '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400/25 border border-amber-300 text-amber-200 shadow" title="Ανοιγμένο">★</span>'
+                : (!isUnlocked
+                  ? '<span class="opacity-65 text-amber-100/70" title="Κλειδωμένο">🔒</span>'
+                  : '<span class="text-amber-300/80 animate-pulse">✦</span>')
+              }
+            </div>
+            ${isDay25 ? `
+              <div class="relative z-10 flex flex-col items-center">
+                <span class="text-xs uppercase tracking-[0.25em] text-amber-300/90 font-semibold mb-1">
+                  Χριστούγεννα • Το Μεγάλο Φινάλε
+                </span>
+                <div class="flex items-center gap-3">
+                  <span class="text-3xl sm:text-4xl">${isOpened ? item.emoji : '🎄'}</span>
+                  <span class="font-serif-display text-4xl sm:text-6xl font-bold gold-text-gradient drop-shadow">
+                    25
+                  </span>
+                  <span class="text-3xl sm:text-4xl">${isOpened ? '✨' : '🎁'}</span>
+                </div>
+                <span class="text-xs text-amber-100/80 mt-1.5 font-medium">
+                  ${isOpened ? item.title : 'Δεκεμβρίου'}
+                </span>
+              </div>
+            ` : `
+              <div class="relative z-10 flex flex-col items-center justify-center">
+                ${isOpened ? `<span class="text-2xl sm:text-3xl mb-1 drop-shadow">${item.emoji}</span>` : ''}
+                <span class="font-serif-display ${isOpened ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl md:text-5xl'} font-bold gold-text-gradient drop-shadow">
+                  ${item.day}
+                </span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-amber-200/75 mt-1 font-medium">
+                  ${isOpened ? 'Ανοιχτό' : 'Δεκ'}
+                </span>
+              </div>
+            `}
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (!isUnlocked) {
+            card.classList.remove('shake-anim');
+            void card.offsetWidth;
+            card.classList.add('shake-anim');
+            playGentleChime(false);
+            showToast(`Υπομονή! Αυτό το δώρο ανοίγει στις ${item.day} Δεκεμβρίου 🎄`);
+            return;
+          }
+          openGiftModal(item);
+        });
+        grid.appendChild(card);
+      });
+      updateUIStatus();
+    }
+
+    function openGiftModal(item) {
+      const modal = document.getElementById('gift-modal');
+      const modalCard = document.getElementById('modal-card');
+      document.getElementById('modal-day-label').textContent = `${item.day} Δεκεμβρίου`;
+      document.getElementById('modal-emoji').textContent = item.emoji;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-wish').textContent = item.wish;
+
+      modalCard.classList.remove('modal-reveal');
+      void modalCard.offsetWidth;
+      modalCard.classList.add('modal-reveal');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      openedDays.add(item.day);
+      saveOpenedDays();
+      renderCalendar();
+
+      playGentleChime(true);
+      launchGoldConfetti(item.day === 25 ? 140 : 75);
+    }
+
+    function closeGiftModal() {
+      const modal = document.getElementById('gift-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeGiftModal);
+    document.getElementById('gift-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'gift-modal') closeGiftModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGiftModal();
+    });
+
+    document.getElementById('preview-toggle').addEventListener('click', (e) => {
+      previewMode = !previewMode;
+      e.target.textContent = previewMode
+        ? '🔒 Επιστροφή σε Κανονική Ημερομηνία'
+        : '🔓 Λειτουργία Δοκιμής (Άνοιγμα όλων)';
+      renderCalendar();
+      showToast(previewMode
+        ? 'Όλα τα κουτάκια ξεκλειδώθηκαν για δοκιμή! ✨'
+        : 'Επαναφορά στον έλεγχο τρέχουσας ημερομηνίας 📅');
+    });
+
+    document.getElementById('reset-progress').addEventListener('click', () => {
+      openedDays.clear();
+      saveOpenedDays();
+      renderCalendar();
+      showToast('Όλα τα δώρα τυλίχτηκαν ξανά! 🎁');
+    });
+
+    /* ΑΠΑΛΗ ΧΙΟΝΟΠΤΩΣΗ (HTML5 Canvas) */
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let snowflakes = [];
+
+    function resizeCanvases() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      const count = Math.min(90, Math.floor(window.innerWidth / 14));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 0.75 + 0.25,
+        speedX: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.55 + 0.2
+      }));
+    }
+
+    function animateSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of snowflakes) {
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
+        snowCtx.fill();
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.y * 0.012) * 0.2;
+        if (f.y > snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    /* ΧΡΥΣΟΣΚΟΝΗ / ΚΟΜΦΕΤΙ */
+    let particles = [];
+    let confettiRunning = false;
+
+    function launchGoldConfetti(amount = 80) {
+      const colors = ['#fbe59b', '#e5c158', '#ffffff', '#d97706', '#fca5a5', '#6ee7b7'];
+      const centerX = confettiCanvas.width / 2;
+      const centerY = confettiCanvas.height / 2;
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 7 + 2.5;
+        particles.push({
+          x: centerX,
+          y: centerY,
+          vx: Math.cos(angle) * velocity,
+          vy: Math.sin(angle) * velocity - 2,
+          size: Math.random() * 5 + 2.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles = particles.filter((p) => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.vx *= 0.98;
+        p.alpha -= 0.013;
+        p.rotation += p.rotSpeed;
+
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        confettiCtx.restore();
+      }
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+
+    /* ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΟ ΜΟΥΣΙΚΟ ΚΟΥΤΙ (Web Audio API) */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    const MUSIC_BOX_NOTES = [
+      { f: 392.00, d: 0.55 },
+      { f: 440.00, d: 0.25 },
+      { f: 392.00, d: 0.45 },
+      { f: 329.63, d: 0.95 },
+      { f: 392.00, d: 0.55 },
+      { f: 440.00, d: 0.25 },
+      { f: 392.00, d: 0.45 },
+      { f: 329.63, d: 0.95 },
+      { f: 587.33, d: 0.70 },
+      { f: 587.33, d: 0.40 },
+      { f: 493.88, d: 0.95 },
+      { f: 523.25, d: 0.70 },
+      { f: 523.25, d: 0.40 },
+      { f: 392.00, d: 1.05 },
+      { f: 0, d: 0.45 },
+      { f: 329.63, d: 0.32 },
+      { f: 329.63, d: 0.32 },
+      { f: 329.63, d: 0.62 },
+      { f: 329.63, d: 0.32 },
+      { f: 329.63, d: 0.32 },
+      { f: 329.63, d: 0.62 },
+      { f: 329.63, d: 0.32 },
+      { f: 392.00, d: 0.32 },
+      { f: 261.63, d: 0.45 },
+      { f: 293.66, d: 0.25 },
+      { f: 329.63, d: 1.05 },
+      { f: 0, d: 0.60 }
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playBellNote(freq, duration = 0.6, volume = 0.06) {
+      if (!freq || freq <= 0) return;
+      ensureAudioContext();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = 'triangle';
+      overtone.frequency.setValueAtTime(freq * 2, now);
+      const overtoneGain = audioCtx.createGain();
+      overtoneGain.gain.setValueAtTime(0.18, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.5);
+
+      osc.connect(gain);
+      overtone.connect(overtoneGain);
+      overtoneGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + duration + 0.55);
+      overtone.stop(now + duration + 0.55);
+    }
+
+    function playGentleChime(isSuccess) {
+      try {
+        if (isSuccess) {
+          playBellNote(523.25, 0.45, 0.07);
+          setTimeout(() => playBellNote(659.25, 0.45, 0.07), 110);
+          setTimeout(() => playBellNote(783.99, 0.65, 0.08), 220);
+          setTimeout(() => playBellNote(1046.50, 0.85, 0.07), 340);
+        } else {
+          playBellNote(329.63, 0.25, 0.04);
+          setTimeout(() => playBellNote(293.66, 0.35, 0.04), 120);
+        }
+      } catch (e) {}
+    }
+
+    function scheduleNextNote() {
+      if (!isMusicPlaying) return;
+      const note = MUSIC_BOX_NOTES[noteIndex];
+      playBellNote(note.f, note.d, 0.045);
+      noteIndex = (noteIndex + 1) % MUSIC_BOX_NOTES.length;
+      melodyTimer = setTimeout(scheduleNextNote, note.d * 1000);
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', () => {
+      isMusicPlaying = !isMusicPlaying;
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      if (isMusicPlaying) {
+        ensureAudioContext();
+        icon.textContent = '🎵';
+        label.textContent = 'Παίζει Μελωδία';
+        scheduleNextNote();
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Χριστουγεννιάτικη Μελωδία';
+        clearTimeout(melodyTimer);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      initSnow();
+    });
+
+    window.onload = function () {
+      resizeCanvases();
+      initSnow();
+      animateSnow();
+      loadOpenedDays();
+      renderCalendar();
+    };
+  </script>
 </body>
 </html>
